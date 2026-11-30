@@ -51,11 +51,11 @@ fn c_shorten_str(text: &str)
 }
 fn c_free_str(text: &str) -> SR_
 {
-	//let c_str
-	//= CString::new(text)?;
+	//let c_str = CString::new(text)?;
 	//let raw_c_ctr = c_str.into_raw();
 	unsafe {
 		free_str(text.as_ptr() as *mut c_char);
+		//free_str(c_str.as_ptr() as *mut c_char);
 	}
 	/*
 	let c_str 
@@ -131,8 +131,7 @@ fn c_give_str(gift: &str)-> CString
 }
 fn main()-> SR_
 {
-	//let text = format!("hello from Rust");
-	let text = c_give_str("hello this is gift");
-	dbg!(&text);
+	let text = format!("free this C");
+	c_free_str(&text);
 	OK_
 }
