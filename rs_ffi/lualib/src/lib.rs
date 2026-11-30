@@ -11,6 +11,12 @@ fn hello(_: &Lua, name: String)
 	Ok(())
 }
 
+fn sum(_: &Lua, (a, b): (i64, i64))
+-> LuaResult<i64>
+{
+	Ok(a + b)
+}
+
 #[mlua::lua_module]
 fn rust_hello(lua: &Lua)
 -> LuaResult<LuaTable>
@@ -19,6 +25,18 @@ fn rust_hello(lua: &Lua)
 	table.set(
 		"hello",
 		lua.create_function(hello)?
+	)?;
+	Ok(table)
+}
+
+#[mlua::lua_module]
+fn rust_math(lua: &Lua)
+-> LuaResult<LuaTable>
+{
+	let table = lua.create_table()?;
+	table.set(
+		"sum",
+		lua.create_function(sum)?
 	)?;
 	Ok(table)
 }
