@@ -1,3 +1,3 @@
 [workspace]
-members = ["call_prolog","hello"]
+members = ["call_prolog","hello", "lualib"]
 resolver = "3"
