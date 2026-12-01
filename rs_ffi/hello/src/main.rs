@@ -6,6 +6,9 @@
 	)
 )]
 use std::{
+	marker::{
+		PhantomData,
+	},
 	slice,
 	borrow::Cow, 
   ffi::{
@@ -139,7 +142,10 @@ fn c_borrow_slice(s: &[i32])
 		borrow_slice(s.as_ptr(), s.len() as c_int);
 	}
 }
-fn c_slice(len: usize)
+fn c_make_slice<'c>(
+	c_machine: &CMachine<'c>,
+	len: usize
+)-> &'c mut [i32]
 {
 	let data = unsafe {
 		make_slice(len as i32)
@@ -147,19 +153,34 @@ fn c_slice(len: usize)
 	if data.is_null()
 	{
 		println!("null pointer");
-		return;
+		return &mut []
 	}
 	let s = unsafe {
 		slice::from_raw_parts_mut(data, len)
 	};
-	s.iter_mut().for_each(|i| {*i = *i - 10});
-	c_borrow_slice(s);
+	s
+}
+fn c_free_slice(s: &mut [i32])
+{
 	unsafe {
 		free_slice(s.as_mut_ptr());
 	}
 }
+#[derive(Debug)]
+struct CMachine<'c>(PhantomData<&'c ()>);
+impl<'c> CMachine<'c>
+{
+	fn new()-> Self
+	{
+		Self(PhantomData)
+	}
+}
+const LEN: usize = 5;
 fn main()-> SR_
 {
-	c_slice(10);
+	let c_machine = CMachine::new();
+	let s = c_make_slice(&c_machine, LEN);
+	dbg!(&s);
+	c_free_slice(s);
 	OK_
 }
