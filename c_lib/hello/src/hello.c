@@ -59,38 +59,33 @@ void display_str(const char *str)
 }
 char* give_str(const char *gift)
 {
-	char *give = malloc(strlen(gift) + 1);
+	char *give = calloc(strlen(gift) + 1, sizeof(char));
 	if (give != NULL)
 	{
 		strcpy(give, gift);
 	}
 	return give;
 }
-void borrow_slice(const int* num, int len)
+void borrow_slice(const int* s, int len)
 {
 	printf("C borrowed sliced\n");
 	int i = 0;
 	for (i = 0; i < len; i++)
 	{
-		printf("%d ", *num);
-		num++;
+		printf("%d ", s[i]);
 	}
 	printf("\n");
 }
 int* make_slice(int len)
 {
-	int* s = malloc(len);	
+	int* s = calloc(len, sizeof(int));	
 	if (s != NULL)
 	{
-		printf("slice is not null\n");
 		int i = 0;
 		for (i = 0; i < len; i++)
 		{
-			*s = i * 2;
-			printf("s: %d i: %d\n", *s, i);
-			s++;
+			s[i] = i*2;
 		}
-		s = s - i;
 	}
 	return s;
 }
