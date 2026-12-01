@@ -156,7 +156,7 @@ fn c_make_slice<'c>(
 		return &mut []
 	}
 	let s = unsafe {
-		slice::from_raw_parts_mut(data, len)
+		slice::from_raw_parts_mut(data, len * 2)
 	};
 	s
 }
@@ -175,7 +175,7 @@ impl<'c> CMachine<'c>
 		Self(PhantomData)
 	}
 }
-const LEN: usize = 5;
+const LEN: usize = 20;
 fn main()-> SR_
 {
 	let c_machine = CMachine::new();

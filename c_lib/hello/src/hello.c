@@ -79,6 +79,7 @@ void borrow_slice(const int* s, int len)
 int* make_slice(int len)
 {
 	int* s = calloc(len, sizeof(int));	
+	//int* s = malloc(len);	
 	if (s != NULL)
 	{
 		int i = 0;
