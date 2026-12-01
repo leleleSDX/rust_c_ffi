@@ -42,9 +42,9 @@ unsafe extern "C"
 	fn shorten_str(c_str: *mut c_char);
 	fn free_str(c_str: *mut c_char);
   fn give_str(gift: *const c_char)-> *mut c_char;
-	fn borrow_slice(num: *const c_int, len: c_int);
+	fn borrow_slice(s: *const c_int, len: c_int);
 	fn make_slice(len: c_int)-> *mut c_int;
-	fn free_slice(num: *mut c_int);
+	fn free_slice(s: *mut c_int);
 }
 fn c_shorten_str(text: &str)
 {
@@ -133,10 +133,10 @@ fn c_give_str(gift: &str)-> CString
 	};
 	c_str
 }
-fn c_borrow_slice(num: &[i32])
+fn c_borrow_slice(s: &[i32])
 {
 	unsafe{
-		borrow_slice(num.as_ptr(), num.len() as c_int);
+		borrow_slice(s.as_ptr(), s.len() as c_int);
 	}
 }
 fn c_slice(len: usize)
@@ -152,7 +152,8 @@ fn c_slice(len: usize)
 	let s = unsafe {
 		slice::from_raw_parts_mut(data, len)
 	};
-	dbg!(&s);
+	s.iter_mut().for_each(|i| {*i = *i - 10});
+	c_borrow_slice(s);
 	unsafe {
 		free_slice(s.as_mut_ptr());
 	}
