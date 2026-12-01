@@ -1,4 +1,4 @@
-package.cpath = package.cpath .. ";../../rs_ffi/target/release/liblualib.so"
+package.cpath = package.cpath .. ";../../rs_ffi/target/release/librslua.so"
 local rs_hello = require("rust_hello")
 rs_hello.hello("lua")
 local rs_math = require("rust_math")
