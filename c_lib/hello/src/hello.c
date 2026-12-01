@@ -66,3 +66,35 @@ char* give_str(const char *gift)
 	}
 	return give;
 }
+void borrow_slice(const int* num, int len)
+{
+	printf("C borrowed sliced\n");
+	int i = 0;
+	for (i = 0; i < len; i++)
+	{
+		printf("%d ", *num);
+		num++;
+	}
+	printf("\n");
+}
+int* make_slice(int len)
+{
+	int* s = malloc(len);	
+	if (s != NULL)
+	{
+		printf("slice is not null\n");
+		int i = 0;
+		for (i = 0; i < len; i++)
+		{
+			*s = i * 2;
+			printf("s: %d i: %d\n", *s, i);
+			s++;
+		}
+		s = s - i;
+	}
+	return s;
+}
+void free_slice(int* s)
+{
+	free(s);
+}

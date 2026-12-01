@@ -6,6 +6,7 @@
 	)
 )]
 use std::{
+	slice,
 	borrow::Cow, 
   ffi::{
     CStr,
@@ -41,6 +42,9 @@ unsafe extern "C"
 	fn shorten_str(c_str: *mut c_char);
 	fn free_str(c_str: *mut c_char);
   fn give_str(gift: *const c_char)-> *mut c_char;
+	fn borrow_slice(num: *const c_int, len: c_int);
+	fn make_slice(len: c_int)-> *mut c_int;
+	fn free_slice(num: *mut c_int);
 }
 fn c_shorten_str(text: &str)
 {
@@ -72,11 +76,11 @@ fn c_hello()
 	}
 }
 fn c_hello_name(
-	str: impl AsRef<str>
+	s: &str
 )-> SR_
 {
 	let name
-	= CString::new(str.as_ref())?;
+	= CString::new(s)?;
 	unsafe{
 		hello_name(name.as_ptr());
 	};
@@ -101,11 +105,11 @@ fn c_modify_num(mut num: i32)-> i32
 	return num;
 }
 fn c_modify_name(
-	str: impl AsRef<str>
+	s: &str
 )-> SR<String>
 {
 	let mut name
-	= CString::new(str.as_ref())?;
+	= CString::new(s)?;
 	let raw_name
 	= unsafe{
 		modify_name(name.into_raw())
@@ -129,9 +133,32 @@ fn c_give_str(gift: &str)-> CString
 	};
 	c_str
 }
+fn c_borrow_slice(num: &[i32])
+{
+	unsafe{
+		borrow_slice(num.as_ptr(), num.len() as c_int);
+	}
+}
+fn c_slice(len: usize)
+{
+	let data = unsafe {
+		make_slice(len as i32)
+	};
+	if data.is_null()
+	{
+		println!("null pointer");
+		return;
+	}
+	let s = unsafe {
+		slice::from_raw_parts_mut(data, len)
+	};
+	dbg!(&s);
+	unsafe {
+		free_slice(s.as_mut_ptr());
+	}
+}
 fn main()-> SR_
 {
-	let text = format!("free this C");
-	c_free_str(&text);
+	c_slice(10);
 	OK_
 }
