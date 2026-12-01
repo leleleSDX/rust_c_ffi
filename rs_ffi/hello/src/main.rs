@@ -46,7 +46,7 @@ unsafe extern "C"
 	fn free_str(c_str: *mut c_char);
   fn give_str(gift: *const c_char)-> *mut c_char;
 	fn borrow_slice(s: *const c_int, len: c_int);
-	fn make_slice(len: c_int)-> *mut c_int;
+	fn make_slice(len: usize)-> *mut c_int;
 	fn free_slice(s: *mut c_int);
 }
 fn c_shorten_str(text: &str)
@@ -148,7 +148,7 @@ fn c_make_slice<'c>(
 )-> &'c mut [i32]
 {
 	let data = unsafe {
-		make_slice(len as i32)
+		make_slice(len)
 	};
 	if data.is_null()
 	{
@@ -156,7 +156,7 @@ fn c_make_slice<'c>(
 		return &mut []
 	}
 	let s = unsafe {
-		slice::from_raw_parts_mut(data, len * 2)
+		slice::from_raw_parts_mut(data, len)
 	};
 	s
 }

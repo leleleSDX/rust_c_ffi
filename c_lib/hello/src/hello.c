@@ -76,13 +76,13 @@ void borrow_slice(const int* s, int len)
 	}
 	printf("\n");
 }
-int* make_slice(int len)
+int* make_slice(size_t len)
 {
 	int* s = calloc(len, sizeof(int));	
 	//int* s = malloc(len);	
 	if (s != NULL)
 	{
-		int i = 0;
+		size_t i = 0;
 		for (i = 0; i < len; i++)
 		{
 			s[i] = i*2;

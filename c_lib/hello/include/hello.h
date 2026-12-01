@@ -10,6 +10,6 @@ void shorten_str(char *str);
 void free_str(char *str);
 char* give_str(const char *gift);
 void borrow_slice(const int*, int);
-int* make_slice(int);
+int* make_slice(size_t);
 void free_slice(int*);
 #endif
