@@ -94,6 +94,11 @@ impl Point
 		}
 	}
 	#[lua(infallible, meta)]
+	fn __eq(a: &Self, b: &Self)-> bool
+	{
+		a == b
+	}
+	#[lua(infallible, meta)]
 	fn __tostring(&self)-> String
 	{
 		self.to_string()
