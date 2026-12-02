@@ -1,5 +1,5 @@
 package.cpath = package.cpath .. ";../../rs_ffi/target/release/librslua.so"
-local rs_hello = require("rust_hello")
-rs_hello.hello("lua")
-local rs_math = require("rust_math")
-print(rs_math.sum(12, 13))
+local rs_point = require("rust_point")
+local a = rs_point.new_point(12, 12)
+local b = rs_point.new_point(1, 2)
+print(a + b)
