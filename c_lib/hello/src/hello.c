@@ -59,7 +59,7 @@ void display_str(const char *str)
 }
 char* give_str(const char *gift)
 {
-	char *give = calloc(strlen(gift) + 1, sizeof(char));
+	char *give = calloc(strlen(gift) + 1, sizeof(give));
 	if (give != NULL)
 	{
 		strcpy(give, gift);
@@ -78,12 +78,13 @@ void borrow_slice(const int* s, int len)
 }
 int* make_slice(size_t len)
 {
-	int* s = calloc(len, sizeof(int));	
+	int* s = calloc(len, sizeof(s));	
 	//int* s = malloc(len);	
 	if (s != NULL)
 	{
-		size_t i = 0;
-		for (i = 0; i < len; i++)
+		int i = 0;
+		int i_len = (int)len;
+		for (i = 0; i < i_len; i++)
 		{
 			s[i] = i*2;
 		}
