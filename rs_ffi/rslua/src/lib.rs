@@ -3,7 +3,7 @@
 	allow(unused, dead_code)
 )]
 use mlua::prelude::*;
-mod prelude;
+pub mod prelude;
 use prelude::{
 	base::*,
 	format::*,
@@ -45,63 +45,27 @@ fn rust_math(lua: &Lua)
 	)?;
 	Ok(table)
 }
+mod tile;
+use tile::{
+	Tile, Vector2i, Vector2f
+};
 #[mlua::lua_module]
-fn rust_point(lua: &Lua)
+fn rust_tile(lua: &Lua)
 -> LuaResult<LuaTable>
 {
 	let t = lua.create_table()?;
 	t.set(
-		"new_point",
-		LuaFunction::wrap_raw(Point::new)
+		"tile",
+		LuaFunction::wrap_raw(Tile::new)
+	)?;
+	t.set(
+		"v2i",
+		LuaFunction::wrap_raw(Vector2i::new)
+	)?;
+	t.set(
+		"v2f",
+		LuaFunction::wrap_raw(Vector2f::new)
 	)?;
 	Ok(t)
 }
-use mlua::UserData;
-#[derive(
-	Debug, Default,
-	Clone, Copy,
-	Eq, PartialEq,
-	Ord, PartialOrd,
-	Hash,
-	UserData
-)]
-struct Point
-{
-	x: i64, 
-	y: i64
-}
-impl Display for Point
-{
-	fn fmt(&self, f: &mut Fmt<'_>) -> FmtR 
-	{
-		write!(f, "({}, {})", self.x, self.y)			
-	}
-}
-#[mlua::userdata_impl]
-impl Point
-{
-	#[lua(infallible)]
-	fn new(x: i64, y: i64)-> Self
-	{
-		Self {x, y}
-	}
-	#[lua(infallible, meta)]
-	fn __add(a: &Self, b: &Self)-> Self
-	{
-		Self {
-			x: a.x + b.x,
-			y: a.y + b.y,
-		}
-	}
-	#[lua(infallible, meta)]
-	fn __eq(a: &Self, b: &Self)-> bool
-	{
-		a == b
-	}
-	#[lua(infallible, meta)]
-	fn __tostring(&self)-> String
-	{
-		self.to_string()
-	}
-	
-}
+
