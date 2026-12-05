@@ -79,7 +79,56 @@ impl Display for Tile
 		write!(f, "tile: size({})", self.size_i)
 	}
 }
-
+#[derive(
+	Debug, Default,
+	Clone, Copy,
+	PartialEq,
+	PartialOrd,
+	UserData, FromLua
+)]
+pub struct TileBody
+{
+	#[lua(get)]
+	tile: Tile,
+	#[lua(get)]
+	vi: Vector2i,
+	#[lua(get)]
+	vf: Vector2f
+}
+#[mlua::userdata_impl]
+impl TileBody
+{
+	#[lua(infallible)]
+	pub fn new(size: i64, xi: i64, yi: i64)-> Self
+	{
+		let tile = Tile::new(size);
+		let vi = Vector2i::new(xi, yi);
+		let vf = tile.to_world(vi);
+		Self{tile, vi, vf}
+	}
+	#[lua(infallible, setter, name = "vi")]
+	pub fn set_vi(&mut self, vi: Vector2i)
+	{
+		let vf = self.tile.to_world(vi);
+		self.vi = vi;
+		self.vf = vf;
+	}
+	#[lua(infallible, meta)]
+	fn __tostring(&self)-> String
+	{
+		self.to_string()
+	}
+}
+impl Display for TileBody
+{
+	fn fmt(&self, f: &mut Fmt<'_>) -> FmtR 
+	{
+		let tile = self.tile.size_i;			
+		let vi = self.vi;
+		let vf = self.vf;
+		write!(f, "tile: {tile}, vi: {vi}, vf: {vf}")
+	}
+}
 #[derive(
 	Debug, Default,
 	Clone, Copy,

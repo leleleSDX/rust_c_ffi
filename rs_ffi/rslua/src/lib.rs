@@ -47,7 +47,8 @@ fn rust_math(lua: &Lua)
 }
 mod tile;
 use tile::{
-	Tile, Vector2i, Vector2f
+	Tile, TileBody, 
+	Vector2i, Vector2f
 };
 #[mlua::lua_module]
 fn rust_tile(lua: &Lua)
@@ -65,6 +66,10 @@ fn rust_tile(lua: &Lua)
 	t.set(
 		"v2f",
 		LuaFunction::wrap_raw(Vector2f::new)
+	)?;
+	t.set(
+		"tile_body",
+		LuaFunction::wrap_raw(TileBody::new)
 	)?;
 	Ok(t)
 }
