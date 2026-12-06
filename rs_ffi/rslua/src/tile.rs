@@ -1,6 +1,7 @@
 use mlua::{
 	UserData,
 	FromLua,
+	Result as LR,
 };
 use crate::prelude::{
 	base::*,
@@ -33,19 +34,16 @@ impl Tile
 	#[lua(infallible)]
 	pub fn to_tile(&self, vf: Vector2f)-> Vector2i
 	{
-		println!("calling to_tile");
-		println!("{}", self);
-		println!("{}", vf);
 		let size_f 
-			= f64::from(
-					self.size_i as i32
-				);
+		= f64::from(
+			self.size_i as i32
+		);
 		let xf = vf.x;
 		let yf = vf.y;
 		let xi 
-			= f64::ceil(xf / size_f) as i64;
+		= f64::ceil(xf / size_f) as i64;
 		let yi 
-			= f64::ceil(yf / size_f) as i64;
+		= f64::ceil(yf / size_f) as i64;
 		Vector2i::new(xi, yi)
 	}
 	#[lua(infallible)]
@@ -55,15 +53,15 @@ impl Tile
 		println!("{}", self);
 		println!("{}", vi);
 		let size_f 
-			= f64::from(
-					self.size_i as i32
-				);
+		= f64::from(
+			self.size_i as i32
+		);
 		let xi = vi.x as i32;
 		let yi = vi.y as i32;
 		let xf 
-			= f64::from(xi) * size_f;
+		= f64::from(xi) * size_f;
 		let yf 
-			= f64::from(yi) * size_f;
+		= f64::from(yi) * size_f;
 		Vector2f::new(xf, yf)
 	}
 	#[lua(infallible, meta)]
