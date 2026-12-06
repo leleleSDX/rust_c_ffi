@@ -49,9 +49,6 @@ impl Tile
 	#[lua(infallible)]
 	pub fn to_world(&self, vi: Vector2i)-> Vector2f
 	{
-		println!("calling to_world");
-		println!("{}", self);
-		println!("{}", vi);
 		let size_f 
 		= f64::from(
 			self.size_i as i32
